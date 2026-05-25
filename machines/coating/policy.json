@@ -1,0 +1,30 @@
+{
+  "policyId": "factory.coating:coating-policy",
+
+  "entries": {
+    "admin": {
+      "subjects": {
+        "nginx:ditto": {
+          "type": "nginx basic auth user"
+        }
+      },
+
+      "resources": {
+        "policy:/": {
+          "grant": ["READ", "WRITE"],
+          "revoke": []
+        },
+
+        "thing:/": {
+          "grant": ["READ", "WRITE"],
+          "revoke": []
+        },
+
+        "message:/": {
+          "grant": ["READ", "WRITE"],
+          "revoke": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "thingId": "factory.coating:coating01",
+
+  "policyId": "factory.coating:coating-policy",
+
+  "attributes": {
+    "machineType": "coating-machine",
+    "protocol": "mqtt",
+    "broker": "mosquitto",
+    "telemetryTopic": "factory/coating01/telemetry",
+    "commandTopic": "factory/coating01/commands"
+  },
+
+  "features": {
+    "process": {
+      "properties": {
+        "roller_speed": 80,
+        "pressure": 12.0,
+        "coating_thickness": 0.25
+      }
+    },
+
+    "status": {
+      "properties": {
+        "state": "running"
+      }
+    }
+  }
+}

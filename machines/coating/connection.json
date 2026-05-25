@@ -1,0 +1,34 @@
+{
+  "id": "coating-mqtt",
+  "connectionType": "mqtt-3.1.1",
+  "connectionStatus": "open",
+
+  "uri": "tcp://mosquitto:1883",
+
+  "sources": [
+    {
+      "addresses": ["factory/coating01/telemetry"],
+
+      "consumerCount": 1,
+
+      "qos": 0,
+
+      "authorizationContext": ["nginx:ditto"],
+
+      "enforcement": {
+        "input": "{{ source:topic }}"
+      },
+
+      "payloadMapping": ["Ditto"]
+    }
+  ],
+
+  "mappingDefinitions": {
+    "Ditto": {
+      "mappingEngine": "JavaScript",
+      "options": {
+        "incomingScript": "function mapToDittoProtocolMsg(headers, textPayload, bytePayload, contentType) { const data = JSON.parse(textPayload); return Ditto.buildDittoProtocolMsg(\"factory.coating\", \"coating01\", \"things\", \"twin\", \"commands\", \"modify\", \"/features/process/properties\", headers, { roller_speed: data.roller_speed, pressure: data.pressure, coating_thickness: data.coating_thickness }); }"
+      }
+    }
+  }
+}
